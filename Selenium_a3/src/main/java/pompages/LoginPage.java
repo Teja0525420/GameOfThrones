@@ -32,14 +32,19 @@ public class LoginPage {
 		return loginBtn;
 		
 	}
-	//buisness login
-	public void loginToApp(String USERNAME,String PASSWORD) {
-		usernameEle.sendKeys(USERNAME);
-		passwordEle.sendKeys(PASSWORD);
-		loginBtn.click();
-		
-		
-	}
+
+public void loginToApp(String USERNAME, String PASSWORD) {
+
+    if (USERNAME == null || PASSWORD == null) {
+        throw new IllegalArgumentException(
+            "Username or Password cannot be null");
+    }
+
+    usernameEle.sendKeys(USERNAME);
+    passwordEle.sendKeys(PASSWORD);
+    loginBtn.click();
+}
+
 	
 	
 	
