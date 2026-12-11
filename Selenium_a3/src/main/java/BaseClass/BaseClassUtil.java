@@ -49,15 +49,15 @@ public class BaseClassUtil {
         String USERNAME = fis.getDataFromPropertyFile(path, "Username");
         String PASSWORD = fis.getDataFromPropertyFile(path, "Password");
 
-        LoginPage lp = new LoginPage(utilCobj.getDriver());
+        LoginPage lp = new LoginPage(UtilityClassObject.getDriver());
         lp.loginToApp(USERNAME, PASSWORD);
     }
 
     // After Method
     @AfterMethod(alwaysRun = true)
     public void configAM() {
-        HomePage hp = new HomePage(utilCobj.getDriver());
-        hp.logoutApp(utilCobj.getDriver());
+        HomePage hp = new HomePage(UtilityClassObject.getDriver());
+        hp.logoutApp(UtilityClassObject.getDriver());
         System.out.println("==== Logged out ====");
     }
 
